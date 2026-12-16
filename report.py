@@ -112,6 +112,8 @@ def make_plots(combined):
 def send_email_with_plots(plot_paths, current_drawdown):
     """Send the generated plots as email attachments via Gmail SMTP."""
     signal_line = "BUY BUY BUY" if current_drawdown <= BUY_SIGNAL_DRAWDOWN_THRESHOLD else "HOLD"
+    if np.isnan(current_drawdown:.2f):
+        print(current_drawdown)
     body_text = f"{signal_line}\n\nCurrent Drawdown: {current_drawdown:.2f}%\n"
 
     msg = MIMEMultipart()
